@@ -186,3 +186,27 @@ def test_hoover_index():
     obtained = inequality.hoover(x, w)
     expected = 4
     np.testing.assert_almost_equal(obtained, expected)
+
+
+def test_gini_deterministic():
+    """Test Gini coefficient with deterministic data against known analytical value."""
+    x = np.array([0.0, 1.0, 2.0, 3.0, 4.0])
+    obtained = inequality.gini(income=x)
+    expected = 0.2
+    np.testing.assert_almost_equal(obtained, expected)
+
+
+def test_atkinson_deterministic():
+    """Test Atkinson index with deterministic data against known analytical value."""
+    x = np.array([1.0, 2.0, 4.0])
+    obtained = inequality.atkinson(income=x, e=1.0)
+    expected = 1.0 / 7.0
+    np.testing.assert_almost_equal(obtained, expected)
+
+
+def test_theil_deterministic():
+    """Test Theil index with deterministic data against known analytical value."""
+    x = np.array([1.0, 2.0, 3.0])
+    obtained = inequality.theil(income=x)
+    expected = (0.5 * np.log(0.5) + 1.5 * np.log(1.5)) / 3.0
+    np.testing.assert_almost_equal(obtained, expected)
